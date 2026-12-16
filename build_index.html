@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raphael Ribot-Zerquera portfolio</title>
-<meta name="claude:search" content="A personal portfolio site for a New York creative technologist and experiential designer. Visitors scroll through five software builds, each with a demo video, screenshots, tech stack and team, followed by a bio, experience timeline, skills and contact links. Black and white editorial layout set entirely in one characterful grotesque typeface, with a cobalt accent and a camera viewfinder over a black-and-white portrait. Also a developer portfolio, case study page or personal website.">
+<meta name="claude:search" content="A personal portfolio site for a New York creative technologist and experiential designer. Visitors scroll through five software builds, each with a demo video and screenshots that open large in a viewer, tech stack and team, followed by a bio, experience timeline, skills and contact links. Black and white editorial layout set entirely in one characterful grotesque typeface, with a cobalt accent and a camera viewfinder over a black-and-white portrait. Also a developer portfolio, case study page or personal website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
@@ -87,6 +87,9 @@ dd{margin:0}
 .vid{position:relative;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--nline)}
 .vid video{width:100%;height:auto}
 .tall .vid{max-width:380px;justify-self:center;border-radius:28px;border-width:6px;border-color:#232327;width:100%}
+.vexp{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);color:#fff;font:600 14px/1 var(--disp);cursor:zoom-in;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vexp:hover{background:var(--acc);border-color:var(--acc)}
+.vexp svg{width:16px;height:16px}
 .vlabel{position:absolute;left:12px;top:12px;font-size:13px;font-weight:600;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:6px;pointer-events:none}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:#3f3f46 transparent}
 .gal button{flex:none;scroll-snap-align:start;padding:0;border:1px solid var(--nline);border-radius:10px;overflow:hidden;background:#000;cursor:zoom-in}
@@ -138,8 +141,10 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;f
 /* lightbox */
 dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
 dialog::backdrop{background:rgba(5,5,6,.92)}
-dialog img{max-height:90vh;width:auto;margin:0 auto;border-radius:10px}
-dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+dialog img,dialog video{max-height:90vh;max-width:min(96vw,1400px);width:auto;margin:0 auto;border-radius:10px;background:#000}
+dialog video{width:min(96vw,1400px,calc(88vh * var(--ar,1.5)));height:auto;aspect-ratio:var(--ar,1.5)}
+dialog [hidden]{display:none}
+dialog #lbx{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.scan{display:none}}
 </style>
@@ -236,32 +241,32 @@ dialog button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-r
   </div>
 </footer>
 
-<dialog id="lb"><button id="lbx" aria-label="Close">✕</button><img id="lbi" alt=""></dialog>
+<dialog id="lb"><button id="lbx" aria-label="Close">✕</button><img id="lbi" alt=""><video id="lbv" controls playsinline hidden></video></dialog>
 
 <script>
 {
 const P=[
- {id:"ask-bpl",k:"askbpl",name:"Ask BPL",kind:"AI policy assistant · Web",wide:1,shots:2,ar:"1600/1170",
+ {id:"ask-bpl",k:"askbpl",name:"Ask BPL",kind:"AI policy assistant · Web",wide:1,shots:2,ar:"1600/1170",var:1600/1048,
   tl:"An internal assistant that answers Brooklyn Public Library staff questions only from BPL's own policies, with sources shown.",
   d:"BPL has about 1,300 staff and dozens of internal policies; finding a specific answer often meant searching long documents or asking a coworker. Staff type a question in plain language and get a short answer grounded only in approved policy documents. Each answer names its policy and shows the passage used, so it can be checked. When the policies don't cover a question, it says so and suggests who to ask. It also screens out personal information and responds to signs of distress before anything else.",
   stack:["React + Vite","Node.js","Python","PostgreSQL","HTML/CSS"],
   team:[["Raphael","Engineering lead"],["Christian","Product & UX"],["Bath","QA & knowledge"],["Lawrence","Client & delivery"]]},
- {id:"pulsebuild",k:"pulse",name:"PulseBuild",kind:"AI operations agent · Web",wide:1,shots:2,ar:"1600/1175",
+ {id:"pulsebuild",k:"pulse",name:"PulseBuild",kind:"AI operations agent · Web",wide:1,shots:2,ar:"1600/1175",var:1600/1174,
   tl:"A reactive operations agent for active construction sites, where small disruptions become expensive delays.",
   d:"PulseBuild continuously watches simulated job-site signals: material delays, inspection failures, crew shortages, equipment conflicts, weather risks, permit delays and task status changes. For each one it classifies priority, maps dependencies, predicts cascading impact, recommends a corrective action, routes human approval when needed, and verifies whether the response actually solved the problem.",
   stack:["React + Vite","TypeScript","Claude API","Supabase","JSON","HTML/CSS"],
   team:[["Raphael","Engineering lead"],["Christian","Product & UX"]]},
- {id:"siteassure",k:"site",name:"SiteAssure",kind:"Offline voice-first app · Desktop",shots:7,ar:"598/1100",
+ {id:"siteassure",k:"site",name:"SiteAssure",kind:"Offline voice-first app · Desktop",shots:7,ar:"598/1100",var:654/1200,
   tl:"Offline, voice-first field documentation and audited safety records for the skilled trades.",
   d:"The foreman speaks; SiteAssure transcribes on-device with a Whisper-class model, fully offline. It structures the speech into the right kind of record (daily log, JHA, inspection, incident note), flags safety gaps against patterns learned from real OSHA construction enforcement data, and stores everything as a tamper-evident, amendable, fully audited record.",
   stack:["Tauri + Rust","On-device Whisper","SQLite","Flask / Python"],
   team:[["Raphael Ribot","Engineering lead: SQLite, Flask/Python audit engine"],["Aisling Leiva-Davila","Engineering lead: Rust, Tauri, Whisper"]]},
- {id:"meridian-ehr",k:"ehr",name:"MeridianEHR",kind:"Health records · iPhone & iPad",shots:7,ar:"566/1100",
+ {id:"meridian-ehr",k:"ehr",name:"MeridianEHR",kind:"Health records · iPhone & iPad",shots:7,ar:"566/1100",var:618/1200,
   tl:"AI-powered electronic health records with an interactive amendment and audit system.",
   d:"A working demonstration of how clinical data is collected and used. Clinicians manage patients, providers, visits, medications, conditions and allergies, saved locally through a small Python server. Medication search uses the National Library of Medicine's RxNav; diagnoses are coded with WHO ICD-11. Every chart change goes through an amendment queue so the record keeps a clear history. It signs in to a SMART on FHIR test environment, exports and imports FHIR R4 or PDF, and adds analytics plus an AI patient summary written with Claude.",
   stack:["SwiftUI","Flask + SQLite","FHIR R4","SMART","Claude API","RxNav","ICD-11"],
   team:[["Raphael Ribot","Lead engineer"]]},
- {id:"feedapp",k:"feed",name:"FeedApp",kind:"UX/UI reimagining · iPhone",shots:5,ar:"566/1100",
+ {id:"feedapp",k:"feed",name:"FeedApp",kind:"UX/UI reimagining · iPhone",shots:5,ar:"566/1100",var:618/1200,
   tl:"A ground-up UX/UI reimagining of a Reddit-style community app for iOS.",
   d:"Browse a feed, explore and join communities, follow people and save posts for later. Posts support voting, sharing and threaded comments with multiple sort orders. Users create posts with photos, start communities, send direct messages and report rule-breaking content. Search, an inbox, profiles with activity stats, and light/dark and media settings round it out. Built as a front-end prototype on sample content.",
   stack:["Swift","SwiftUI","Combine","Native iOS"],
@@ -284,7 +289,7 @@ document.getElementById("projects").innerHTML=P.map(p=>{
    <dt>Team</dt><dd class="team">${p.team.map(t=>`<div><b>${esc(t[0])}</b> · ${esc(t[1])}</div>`).join("")}</dd></dl>
   </div>
   <div class="media">
-   <div class="vid"><video src="media/${p.k}.mp4" poster="media/${p.k}-poster.jpg" muted loop playsinline controls preload="none" aria-label="${esc(p.name)} demo video"></video><span class="vlabel">Demo</span></div>
+   <div class="vid"><video src="media/${p.k}.mp4" poster="media/${p.k}-poster.jpg" muted loop playsinline controls preload="none" aria-label="${esc(p.name)} demo video"></video><span class="vlabel">Demo</span><button type="button" class="vexp" data-v="media/${p.k}.mp4" data-ar="${p.var}" aria-label="Expand ${esc(p.name)} demo video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></div>
    <div class="gal" id="g-${p.k}">${shots}</div>
    <div class="galbar"><span>${p.shots} screens · tap to enlarge</span><div><button type="button" data-g="g-${p.k}" data-d="-1" aria-label="Previous screens">←</button><button type="button" data-g="g-${p.k}" data-d="1" aria-label="Next screens">→</button></div></div>
   </div>
@@ -301,10 +306,26 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-g]");
  if(b){const g=document.getElementById(b.dataset.g);g.scrollBy({left:+b.dataset.d*g.clientWidth*.8,behavior:"smooth"});return}
  const s=e.target.closest("[data-src]");
- if(s){lbi.src=s.dataset.src;lbi.alt=s.querySelector("img").alt;lb.showModal()}
+ if(s){endVid();lbv.hidden=true;lbi.hidden=false;lbi.src=s.dataset.src;lbi.alt=s.querySelector("img").alt;lb.showModal();return}
+ const x=e.target.closest("[data-v]");
+ if(x){
+  src=x.closest(".vid").querySelector("video");
+  const t=src.currentTime||0;src.pause();
+  lbi.hidden=true;lbv.hidden=false;lbv.style.setProperty("--ar",x.dataset.ar);lbv.src=x.dataset.v;lbv.setAttribute("aria-label",src.getAttribute("aria-label"));
+  lbv.addEventListener("loadedmetadata",()=>{lbv.currentTime=t},{once:true});
+  lbv.muted=false;lb.showModal();lbv.play().catch(()=>{lbv.muted=true;lbv.play().catch(()=>{})});
+ }
 });
-const lb=document.getElementById("lb"),lbi=document.getElementById("lbi");
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbv=document.getElementById("lbv");
+let src=null;
 document.getElementById("lbx").addEventListener("click",()=>lb.close());
+function endVid(){
+ if(!src)return;
+ const t=lbv.currentTime;lbv.pause();lbv.removeAttribute("src");lbv.load();
+ src.currentTime=t;if(!still)src.play().catch(()=>{});
+ src=null;
+}
+lb.addEventListener("close",endVid);
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 document.querySelectorAll(".gal").forEach(g=>g.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();g.scrollBy({left:(e.key==="ArrowRight"?1:-1)*g.clientWidth*.8,behavior:"smooth"})}
@@ -321,7 +342,7 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{
  if(en.isIntersecting){if(!v.dataset.u){v.preload="auto"};v.play().catch(()=>{})}
  else if(!v.dataset.u)v.pause();
 }),{threshold:.45});
-document.querySelectorAll("video").forEach(v=>{
+document.querySelectorAll(".vid video").forEach(v=>{
  v.addEventListener("volumechange",()=>{if(!v.muted)v.dataset.u=1});
  if(!still)io.observe(v);
 });
